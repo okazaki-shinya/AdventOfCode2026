@@ -7,6 +7,7 @@ C++ で解くための最小限のスターターです。解法は各パズル�
 - `template/main.cpp` — 入力読み込み（行単位）と実行時間の計測を含む雛形
 - `day01/` — 最初のパズル用。`main.cpp`、`input.txt`（本番入力をここに貼る）、`sample.txt`（サンプル入力）
 - `new_day.sh` — `./new_day.sh 2` で `day02/` を雛形から作成
+- `new_day.ps1` / `new_day.bat` — PowerShell 用。`.\new_day.bat 2` で同じく `day02/` を作成
 
 ## ビルドと実行
 
