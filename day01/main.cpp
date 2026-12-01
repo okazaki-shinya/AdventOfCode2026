@@ -1,6 +1,8 @@
 // Advent of Code 2026 - Day template
-// Usage: ./a.out [input-file]   (default: input.txt next to this source is NOT assumed;
-//                                 pass the path explicitly, e.g. ./day01 day01/input.txt)
+// Usage: ./a.out [input-file]   (default: input.txt next to this source is NOT
+// assumed;
+//                                 pass the path explicitly, e.g. ./day01
+//                                 day01/input.txt)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -19,15 +21,32 @@ static vector<string> readLines(const string& path) {
     return lines;
 }
 
-// TODO: write the solution here. Receives the input lines.
+vector<pair<int, long long>> sorter;
+
 static long long solvePart1(const vector<string>& lines) {
-    // Placeholder so the template runs end-to-end: returns the line count.
-    return (long long)lines.size();
+    unordered_map<long long, int> counts;
+    for (const string& line : lines) {
+        ++counts[stoll(line)];
+    }
+
+    sorter.reserve(counts.size());
+    for (const auto& [num, cnt] : counts) {
+        sorter.emplace_back(cnt, num);
+    }
+
+    sort(sorter.begin(), sorter.end(), greater());
+
+    long long ans = 1;
+    for (int i = 0; i < 3; ++i) ans *= sorter.at(i).second;
+
+    return ans;
 }
 
 static long long solvePart2(const vector<string>& lines) {
-    // TODO
-    return 0;
+    long long ans = 1;
+    for (int i = 0; i < 3; ++i) ans *= sorter.at(sorter.size() - i - 1).second;
+
+    return ans;
 }
 
 int main(int argc, char** argv) {
@@ -42,7 +61,8 @@ int main(int argc, char** argv) {
         auto ans = fn(lines);
         auto t1 = chrono::steady_clock::now();
         double ms = chrono::duration<double, milli>(t1 - t0).count();
-        cout << name << ": " << ans << "  (" << fixed << setprecision(3) << ms << " ms)\n";
+        cout << name << ": " << ans << "  (" << fixed << setprecision(3) << ms
+             << " ms)\n";
     };
 
     run("Part 1", solvePart1);
