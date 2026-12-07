@@ -62,6 +62,8 @@ static long long solvePart2(const vector<string>& lines) {
         }
     }
 
+    if (v.size() == 0) return 1;
+
     vector<char> base;
     int idx_v = 0;
     for (int i = 0; i <= idx; ++i) {
@@ -76,19 +78,18 @@ static long long solvePart2(const vector<string>& lines) {
             auto [c, ci] = v.at(j);
 
             int bi = ci % (i + 1);
-            if (base.at(bi) == '?') {
-                if (base.at(bi) == '?') {
-                    auto it = mp.find(bi);
-                    if (it == mp.end()) {
-                        mp[bi] = c;
-                    } else if (it->second != c) {
-                        is_ok = false;
-                        break;
-                    }
-                } else if (base.at(bi) != c) {
+            char b = base.at(bi);
+            if (b == '?') {
+                auto it = mp.find(bi);
+                if (it == mp.end())
+                    mp[bi] = c;
+                else if (it->second != c) {
                     is_ok = false;
                     break;
                 }
+            } else if (b != c) {
+                is_ok = false;
+                break;
             }
         }
 
