@@ -4,6 +4,9 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+#define toRed "\x1b[38;2;200;30;30m"
+#define endRed "\x1b[m"
+
 static vector<string> readLines(const string& path) {
     ifstream in(path);
     if (!in) {
