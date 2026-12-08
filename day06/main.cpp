@@ -96,6 +96,7 @@ static vector<vector<int>> getGrid(int siz) {
         for (int v : graph.at(grid.at(r - 1).at(0))) {
             if (grid.at(r - 2).at(0) != v && graph.at(v).size() < 4) {
                 grid.at(r).at(0) = v;
+                break;
             }
         }
     }
@@ -253,6 +254,8 @@ static long long solvePart2(const vector<string>& lines) {
         //  flip
         swap(dr_12, dc_12);
         swap(dr_13, dc_13);
+
+        rot = 0;
     }
 
     cout << "Flip : " << flip << ", " << "Rotate : " << rot << endl;
